@@ -1,0 +1,306 @@
+/*
+ * Enhanced Lesotho Hub Website CSS
+ * This stylesheet is designed to be visually appealing, modern, and fully responsive.
+ *
+ * Key Features:
+ * 1. CSS Custom Properties (Variables): For a clean, maintainable color palette.
+ * 2. Subtle Animations: Enhances user experience with smooth transitions and keyframe animations.
+ * 3. Modern Typography: Uses a single, clean font with clear hierarchy.
+ * 4. Refined Layout: Improves spacing and visual separation between sections.
+ * 5. Full Responsiveness: Adapts beautifully to all screen sizes using media queries.
+ */
+
+/* ================== CSS Variables for Color Palette ================== */
+:root {
+    --primary-color: #12634d;     /* A deep, earthy green */
+    --secondary-color: #f7a35e;   /* A warm, inviting orange */
+    --accent-color: #5ab18f;      /* A bright, refreshing green */
+    --text-dark: #333333;
+    --text-light: #f9f9f9;
+    --bg-light: #f9f9f9;
+    --bg-medium: #eef2f1;
+    --bg-dark: #2a2a2a;
+}
+
+/* ================== General Styles & Typography ================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg-medium);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem; /* Using rem for better scaling */
+}
+
+/* Base heading styles */
+h1, h2, h3, h4 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    font-weight: 700;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.6rem; }
+
+section {
+    background: var(--bg-light);
+    padding: 3rem;
+    margin-bottom: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    /* Animation for sections fading in */
+    animation: fadeIn 1s ease-out;
+}
+
+/* ================== Header & Navigation ================== */
+header {
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 1rem 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+header h1 {
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+header nav ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+header nav ul li a:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+header nav ul li a.active {
+    background-color: var(--secondary-color);
+    transform: scale(1.05);
+}
+
+/* ================== Hero Section ================== */
+.hero {
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-medium), var(--bg-light));
+    border-radius: 15px;
+    padding: 4rem;
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--text-dark);
+}
+
+/* ================== Category & Product Cards ================== */
+.category-cards {
+    display: flex;
+    justify-content: center; /* Center cards instead of space-around */
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: var(--bg-light);
+    border-radius: 12px;
+    text-align: center;
+    padding: 2rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-decoration: none;
+    color: var(--text-dark);
+    flex-basis: 300px;
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.product-card {
+    background: var(--bg-light);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: scale(1.03);
+}
+
+.product-card .price {
+    color: var(--secondary-color);
+    font-size: 1.4rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ================== Contact Form ================== */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form label {
+    margin-top: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    margin-top: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px rgba(90, 177, 143, 0.5);
+}
+
+.contact-form button {
+    background: var(--primary-color);
+    color: var(--text-light);
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 2rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.contact-form button:hover {
+    background: var(--accent-color);
+    transform: translateY(-2px);
+}
+
+/* ================== Tips Articles ================== */
+.tips-list .tip {
+    margin-bottom: 2.5rem;
+    padding: 2.5rem;
+    background: var(--bg-light);
+    border-left: 5px solid var(--secondary-color);
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tips-list .tip h3 {
+    text-align: left;
+    margin-bottom: 1rem;
+    color: var(--secondary-color);
+}
+
+.tips-list .tip p {
+    text-align: justify;
+}
+
+/* ================== Footer ================== */
+footer {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+/* ================== Animations ================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================== Responsive Design ================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.8rem; }
+    h3 { font-size: 1.4rem; }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    header nav ul li a {
+        padding: 0.5rem;
+    }
+
+    .hero {
+        padding: 2rem;
+    }
+
+    .category-cards,
+    .products-grid {
+        flex-direction: column;
+        gap: 1.5rem;
+        align-items: center;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+}
